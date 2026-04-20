@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 council.py — calls OpenAI and Gemini in parallel, returns JSON.
-Usage: python council.py "question" [--file /path/to/file]
+Usage: python council.py "question"
+Claude pre-builds the full prompt (including any file context) before calling this script.
 """
 import argparse
 import concurrent.futures
@@ -15,7 +16,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).parent / ".env")
 
-TIMEOUT = 10
+TIMEOUT = 30
 
 
 def call_openai(prompt: str) -> str:
@@ -68,14 +69,9 @@ def extract_text(file_path: str) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("question")
-    parser.add_argument("--file", default=None)
     args = parser.parse_args()
 
-    prompt = args.question
-    if args.file:
-        prompt = f"{args.question}\n\nContext from attached file:\n{extract_text(args.file)}"
-
-    result = run_council(prompt)
+    result = run_council(args.question)
     print(json.dumps(result))
 
 
