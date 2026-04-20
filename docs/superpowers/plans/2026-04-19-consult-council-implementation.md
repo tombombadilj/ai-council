@@ -16,7 +16,9 @@
 |---|---|---|
 | `~/Desktop/code_test/ai-council/requirements.txt` | Create | Python dependencies |
 | `~/Desktop/code_test/ai-council/.env.example` | Create | API key template (safe to commit) |
-| `~/Desktop/code_test/ai-council/.gitignore` | Create | Exclude `.env` from git |
+| `~/Desktop/code_test/ai-council/.gitignore` | Create | Exclude `.env` and `CLAUDE.md` from git |
+| `~/Desktop/code_test/ai-council/README.md` | Create | Public project description (committed to GitHub) |
+| `~/Desktop/code_test/ai-council/CLAUDE.md` | Create | Claude session reference (local only, gitignored) |
 | `~/Desktop/code_test/ai-council/council.py` | Create | API calls, file parsing, parallel execution, JSON output |
 | `~/Desktop/code_test/ai-council/tests/test_council.py` | Create | Pytest tests for all council.py functions |
 | `~/.claude/commands/consult-council.md` | Create | Claude command definition + judging instructions |
@@ -53,6 +55,7 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 ```
 .env
+CLAUDE.md
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -468,3 +471,98 @@ cd ~/Desktop/code_test/ai-council
 git add .
 git commit -m "feat: complete consult-council implementation"
 ```
+
+---
+
+## Task 6: README.md and CLAUDE.md
+
+**Files:**
+- Create: `~/Desktop/code_test/ai-council/README.md`
+- Create: `~/Desktop/code_test/ai-council/CLAUDE.md`
+
+- [ ] **Step 1: Create `README.md`**
+
+```markdown
+# AI Council
+
+> **Note:** This is a simplified personal tool, not a production framework.
+> It is designed to increase response confidence for open-ended questions by
+> consulting multiple AI models independently and synthesizing a single verdict.
+
+## What It Does
+
+Fans a question out to three AI models (Claude, GPT-4o, Gemini 2.5 Flash)
+independently, then synthesizes a blind verdict — no model sees another's
+response before judging.
+
+## How to Use
+
+Invoke from any Claude Code session:
+
+```
+/consult-council <your question>
+```
+
+Or naturally:
+```
+Can you check with the counsel? <your question>
+```
+
+Attach a file by mentioning it in your message:
+```
+My resume is in the current folder. Check with the counsel — what's the best
+way for someone with my background to make $1,000 in 30 days?
+```
+
+## Setup
+
+1. Copy `.env.example` to `.env` and fill in your API keys
+2. Install dependencies: `pip install -r requirements.txt`
+
+## Supported File Types
+
+PDF, DOCX, Markdown, plain text
+```
+
+- [ ] **Step 2: Create `CLAUDE.md`**
+
+```markdown
+# AI Council — Claude Reference
+
+## What This Is
+A personal tool that fans questions to Claude (native), GPT-4o, and Gemini 2.5 Flash
+independently, then synthesizes a blind verdict. Invoked via `/consult-council` or
+natural language ("check with the counsel") from any Claude Code session.
+
+## Key Files
+| File | Purpose |
+|---|---|
+| `council.py` | Calls OpenAI and Gemini in parallel, returns JSON |
+| `~/.claude/commands/consult-council.md` | Claude command definition |
+| `.env` | API keys (gitignored) |
+
+## API Keys
+- `OPENAI_API_KEY` — OpenAI account
+- `GEMINI_API_KEY` — Google AI Studio (reused from lego-inventory project)
+- Claude key not needed — runs natively in Claude Code
+
+## Running Tests
+```bash
+cd ~/Desktop/code_test/ai-council
+pytest tests/ -v
+```
+
+## Models
+- OpenAI: `gpt-4o`
+- Gemini: `gemini-2.5-flash`
+```
+
+- [ ] **Step 3: Commit**
+
+```bash
+cd ~/Desktop/code_test/ai-council
+git add README.md
+git commit -m "docs: add README and CLAUDE.md"
+```
+
+Note: `CLAUDE.md` is gitignored and will not be committed.
