@@ -21,11 +21,10 @@ def test_call_openai_returns_content():
 def test_call_gemini_returns_text():
     mock_response = MagicMock()
     mock_response.text = "Gemini response"
-    with patch("council.genai.configure"), \
-         patch("council.genai.GenerativeModel") as mock_model_class:
-        mock_model = MagicMock()
-        mock_model_class.return_value = mock_model
-        mock_model.generate_content.return_value = mock_response
+    with patch("council.genai.Client") as mock_client_class:
+        mock_client = MagicMock()
+        mock_client_class.return_value = mock_client
+        mock_client.models.generate_content.return_value = mock_response
         result = council.call_gemini("test question")
     assert result == "Gemini response"
 
