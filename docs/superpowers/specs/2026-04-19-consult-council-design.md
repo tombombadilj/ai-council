@@ -8,7 +8,7 @@ A globally-available Claude Code skill that fans a question out to Claude, ChatG
 ### Trigger
 Two entry points:
 1. `/consult-council` — formal slash command
-2. Natural language — phrases like "check with the counsel", "ask the council", "consult the council" trigger the same flow via a rule in `~/.claude/CLAUDE.md`
+2. Natural language — phrases like "check with the counsel", "ask the counsel", "consult the counsel" trigger the same flow via a rule in `~/.claude/CLAUDE.md`
 
 ### File Attachment (Optional)
 If the user mentions a file in their message (e.g., "my resume is in the current folder"), Claude locates and reads it before sending to the council. Supported formats: PDF, DOCX, Markdown, plain text. Extracted text is injected as context into the question sent to all three models.
@@ -25,6 +25,13 @@ If the user mentions a file in their message (e.g., "my resume is in the current
 - If Claude's confidence is low or the question materially changes scope, Claude flags it:
   > "This question may benefit from re-convening the council — want me to check with them?"
 - User can also explicitly say "check with the counsel again" to re-convene at any time
+
+### Model Versions
+- **OpenAI:** `gpt-4o`
+- **Gemini:** `gemini-2.5-flash`
+
+### Error Handling
+If one external API call fails or times out (10s timeout), the council proceeds with the remaining models and notes the failure in the verdict. A complete failure of both external calls surfaces an error to the user.
 
 ### Output (Default)
 Individual model responses are hidden unless the user explicitly asks to see them.
