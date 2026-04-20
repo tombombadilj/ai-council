@@ -62,7 +62,7 @@ def extract_text(file_path: str) -> str:
         doc = docx.Document(path)
         return "\n".join(p.text for p in doc.paragraphs)
     else:
-        return path.read_text()
+        return path.read_text(encoding="utf-8")
 
 
 def main():
