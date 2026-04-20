@@ -1,0 +1,6 @@
+openai
+google-generativeai
+python-dotenv
+python-docx
+pdfplumber
+pytest
