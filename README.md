@@ -25,8 +25,7 @@ Can you check with the counsel? <your question>
 
 Attach a file by mentioning it in your message:
 ```
-My resume is in the current folder. Check with the counsel — what's the best
-way for someone with my background to make $1,000 in 30 days?
+My resume is in the current folder — check with the council on what types of roles I should be applying to.
 ```
 
 ## Setup
