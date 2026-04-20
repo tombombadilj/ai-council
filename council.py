@@ -51,8 +51,18 @@ def run_council(prompt: str) -> dict:
 
 
 def extract_text(file_path: str) -> str:
-    # Implemented in Task 3
-    raise NotImplementedError
+    path = Path(file_path)
+    suffix = path.suffix.lower()
+    if suffix == ".pdf":
+        import pdfplumber
+        with pdfplumber.open(path) as pdf:
+            return "\n".join(page.extract_text() or "" for page in pdf.pages)
+    elif suffix == ".docx":
+        import docx
+        doc = docx.Document(path)
+        return "\n".join(p.text for p in doc.paragraphs)
+    else:
+        return path.read_text()
 
 
 def main():

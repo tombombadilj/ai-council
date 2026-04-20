@@ -54,3 +54,41 @@ def test_run_council_handles_gemini_failure():
     assert result["openai"] == "OpenAI answer"
     assert result["gemini"] is None
     assert any("Gemini" in e for e in result["errors"])
+
+
+def test_extract_text_plain_text(tmp_path):
+    f = tmp_path / "test.txt"
+    f.write_text("Hello world")
+    assert council.extract_text(str(f)) == "Hello world"
+
+
+def test_extract_text_markdown(tmp_path):
+    f = tmp_path / "test.md"
+    f.write_text("# Title\nContent")
+    assert council.extract_text(str(f)) == "# Title\nContent"
+
+
+def test_extract_text_pdf(tmp_path):
+    fake_pdf = tmp_path / "test.pdf"
+    fake_pdf.write_bytes(b"fake")
+    mock_page = MagicMock()
+    mock_page.extract_text.return_value = "PDF content"
+    mock_pdf_ctx = MagicMock()
+    mock_pdf_ctx.__enter__ = MagicMock(return_value=mock_pdf_ctx)
+    mock_pdf_ctx.__exit__ = MagicMock(return_value=False)
+    mock_pdf_ctx.pages = [mock_page]
+    with patch("pdfplumber.open", return_value=mock_pdf_ctx):
+        result = council.extract_text(str(fake_pdf))
+    assert result == "PDF content"
+
+
+def test_extract_text_docx(tmp_path):
+    fake_docx = tmp_path / "test.docx"
+    fake_docx.write_bytes(b"fake")
+    mock_para = MagicMock()
+    mock_para.text = "DOCX paragraph"
+    mock_doc = MagicMock()
+    mock_doc.paragraphs = [mock_para]
+    with patch("docx.Document", return_value=mock_doc):
+        result = council.extract_text(str(fake_docx))
+    assert result == "DOCX paragraph"
